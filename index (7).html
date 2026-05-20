@@ -1,53 +1,6 @@
-<!DOCTYPE html>
+      <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- start webpushr code --> 
-<!-- start webpushr code --> 
-<!-- start webpushr code -->
-<script>
-
-</script>
-<!-- end webpushr code -->
-<!-- end webpushr code -->
-
-
-<!-- end webpushr code -->
-    <script>
-
-let lastId = 0;
-
-async function checkAlert(){
-
-try{
-
-let res = await fetch("alert.json?"+Date.now());
-let data = await res.json();
-
-if(data.id != lastId){
-
-lastId = data.id;
-
-alert("⚠ RAKSHA ELITE ALERT\n\n" + data.msg);
-
-let audio = new Audio("alarm.mp3");
-audio.play();
-
-}
-
-}catch(e){
-console.log("Alert check error");
-}
-
-}
-
-setInterval(checkAlert,10000);
-
-</script>
-
-    
-
-    
-    
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Raksha Elite - Hardcore Master</title>
@@ -76,6 +29,12 @@ setInterval(checkAlert,10000);
             text-align: center; overflow-x: hidden; padding-bottom: 90px;
         }
 
+        /* --- NEW AUTH LAYER STYLES --- */
+        #tokenAuthOverlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--bg-gradient); z-index: 2000000; flex-direction: column; align-items: center; justify-content: center; backdrop-filter: blur(15px); padding: 20px; box-sizing: border-box; }
+        .auth-card { background: var(--glass-bg); padding: 30px; border-radius: 20px; border: 1px solid var(--glass-border); width: 100%; max-width: 350px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .auth-input { width: 100%; padding: 12px; margin: 10px 0; border-radius: 10px; border: 1px solid var(--glass-border); background: rgba(0,0,0,0.3); color: white; font-family: 'Poppins', sans-serif; box-sizing: border-box; }
+        .auth-btn { width: 100%; padding: 14px; border-radius: 10px; border: none; font-family: 'Poppins', sans-serif; font-weight: bold; cursor: pointer; margin-top: 10px; transition: 0.3s; }
+
         #initOverlay {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
             background: rgba(0,0,0,0.95); z-index: 100000;
@@ -83,34 +42,17 @@ setInterval(checkAlert,10000);
             font-family: 'Orbitron'; color: var(--neon-blue); cursor: pointer; backdrop-filter: blur(10px);
         }
 
-        .header-container {
-            padding: 40px 20px 30px;
-            background: radial-gradient(circle at top, #1a237e, #000);
-            border-bottom: 2px solid var(--neon-blue);
-            border-bottom-left-radius: 40px; border-bottom-right-radius: 40px;
-            box-shadow: 0 10px 30px rgba(0, 210, 255, 0.2);
-        }
+        .header-container { padding: 40px 20px 30px; background: radial-gradient(circle at top, #1a237e, #000); border-bottom: 2px solid var(--neon-blue); border-bottom-left-radius: 40px; border-bottom-right-radius: 40px; box-shadow: 0 10px 30px rgba(0, 210, 255, 0.2); }
         .shield-wrapper { position: relative; width: 130px; height: 150px; margin: 0 auto 15px; cursor: pointer; filter: drop-shadow(0 0 15px var(--neon-blue)); }
         .shield-outer { width: 100%; height: 100%; background: linear-gradient(180deg, #fff, #888, #333); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); display: flex; align-items: center; justify-content: center; }
         .shield-inner { width: 94%; height: 94%; background-color: #222; background-size: cover; background-position: center; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
         .user-name { font-family: 'Orbitron', sans-serif; font-size: 24px; color: var(--neon-blue); }
 
         .content-container { padding: 30px 20px; }
-        .btn {
-            width: 100%; border: none; border-radius: 16px; padding: 18px; margin-bottom: 15px;
-            font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 14px;
-            cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px;
-            color: white; background: var(--glass-bg); border: 1px solid var(--glass-border);
-            backdrop-filter: blur(10px); transition: 0.3s;
-        }
+        .btn { width: 100%; border: none; border-radius: 16px; padding: 18px; margin-bottom: 15px; font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; color: white; background: var(--glass-bg); border: 1px solid var(--glass-border); backdrop-filter: blur(10px); transition: 0.3s; }
         .btn-sos { background: linear-gradient(135deg, #d50000, #990000); height: 110px; border: 1px solid #ff5252; animation: pulse 2s infinite; flex-direction: column; font-size: 20px; }
         
-        #fakeCallScreen {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: linear-gradient(to bottom, #0f2027, #2c5364);
-            z-index: 10000; display: none; flex-direction: column;
-            align-items: center; justify-content: space-between; padding: 60px 0; color: white;
-        }
+        #fakeCallScreen { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(to bottom, #0f2027, #2c5364); z-index: 10000; display: none; flex-direction: column; align-items: center; justify-content: space-between; padding: 60px 0; color: white; }
         .call-actions { display: flex; width: 80%; justify-content: space-between; margin-bottom: 50px; }
         .action-btn { width: 70px; height: 70px; border-radius: 50%; border: none; font-size: 24px; color: white; cursor: pointer; }
         .decline { background: #ff3b30; } .accept { background: #4cd964; }
@@ -121,172 +63,296 @@ setInterval(checkAlert,10000);
 
         @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.02); } 100% { transform: scale(1); } }
         #stealthOverlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: black; z-index: 99998; }
-        
         #angelAlertBox { display: none; position: fixed; bottom: 0; left: 0; width: 100%; background: linear-gradient(to top, #8b0000, #000); border-top: 3px solid red; padding: 35px 20px; z-index: 99999; text-align: center; }
-  
-     
-        
-        
 
-        
+        /* Floating Element Styles */
+        .floating-container { position: fixed; bottom: 30px; right: 30px; z-index: 999999; cursor: move; touch-action: none; }
+        .human-btn { position: relative; width: 85px; height: 85px; display: flex; align-items: center; justify-content: center; text-decoration: none; background: radial-gradient(circle, #ff9a9e 0%, #fecfef 100%); border-radius: 50%; box-shadow: 0 0 20px rgba(255, 105, 180, 0.6); animation: heartbeat 1.5s ease-in-out infinite; user-select: none; }
+        .glow-layer { position: absolute; top: 0; left: 0; right: 0; bottom: 0; border-radius: 50%; animation: glowing 2s infinite alternate; }
+        .character { font-size: 45px; position: relative; z-index: 2; }
+        .heart-icon { position: absolute; font-size: 22px; bottom: -2px; right: -2px; animation: pulse-heart 0.8s infinite; }
+        .message-bubble { position: absolute; top: -60px; left: 50%; transform: translateX(-50%); background: #ffffff; padding: 10px 15px; border-radius: 20px; font-family: sans-serif; font-size: 14px; color: #333; white-space: nowrap; box-shadow: 0 4px 15px rgba(0,0,0,0.15); opacity: 1; transition: opacity 0.3s; border: 2px solid #ff9a9e; }
+        .message-bubble::after { content: ''; position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); border-width: 10px 10px 0; border-style: solid; border-color: #ff9a9e transparent transparent; }
+        @keyframes heartbeat { 0% { transform: scale(1); } 15% { transform: scale(1.1); } 30% { transform: scale(1); } 45% { transform: scale(1.15); } 100% { transform: scale(1); } }
+        @keyframes glowing { 0% { box-shadow: 0 0 10px rgba(255, 105, 180, 0.4); } 100% { box-shadow: 0 0 40px rgba(255, 105, 180, 0.9); } }
+        @keyframes pulse-heart { 0% { transform: scale(1); } 100% { transform: scale(1.4); } }
     </style>
 </head>
 
 <body onclick="masterInit()" ontouchstart="masterInit()">
 
-    <div id="initOverlay">
-        <i class="fas fa-shield-alt" style="font-size: 50px; margin-bottom: 20px;"></i>
-        <h2 style="letter-spacing: 2px;">TAP TO ARM SYSTEM</h2>
-        <p style="font-size: 12px; opacity: 0.8;">Initializes Hardcore Security Mode</p>
+    <div id="tokenAuthOverlay">
+        <div class="auth-card">
+            <i class="fas fa-key" style="font-size: 45px; color: var(--neon-blue); margin-bottom: 10px;"></i>
+            <h2 style="font-family: 'Orbitron'; margin: 5px 0;">ENTER TOKEN</h2>
+            <p style="font-size: 12px; color: #aaa; margin-bottom: 20px;">Enter your 8-Digit Elite Activation Token</p>
+            
+            <input type="text" id="appTokenInput" class="auth-input" placeholder="RAKSH-XXXXX" style="text-align: center; font-family: 'Orbitron'; letter-spacing: 2px;">
+            
+            <button class="auth-btn" style="background: var(--neon-blue); color: black;" onclick="activateAppViaToken()">ACTIVATE APP</button>
+            
+            <p style="font-size: 11px; color: #888; margin-top: 15px;">Don't have a token? 
+                <a href="https://phantom1729.github.io/Landing/" target="_blank" style="color: var(--neon-blue); text-decoration: underline;">Get Token Here</a>
+            </p>
+        </div>
     </div>
 
-    <div class="header-container">
-        <div class="shield-wrapper" onclick="triggerUpload()">
-            <div class="shield-outer"><div class="shield-inner" id="displayProfilePic"></div></div>
-        </div>
-        <div class="user-name" id="displayHeaderName">Raksha User</div>
-        <input type="file" id="fileInput" accept="image/*" onchange="handleImageUpload(event)" style="display:none;">
-    </div>
-
-    <div class="content-container">
-        <div style="display:flex; justify-content:space-between; font-size:11px; margin-bottom:15px; color:#aaa; font-family:'Orbitron';">
-            <span>SYSTEM: <b id="systemStatus" style="color:#666">OFFLINE</b></span>
-            <span id="angelStatusDisplay">ANGEL: OFF</span>
-            <span>BATTERY: <b id="batDisplay" style="color:var(--neon-blue)">--%</b></span>
+    <div id="masterAppWrap" style="display: none;">
+        <div id="initOverlay">
+            <i class="fas fa-shield-alt" style="font-size: 50px; margin-bottom: 20px;"></i>
+            <h2 style="letter-spacing: 2px;">TAP TO ARM SYSTEM</h2>
+            <p style="font-size: 12px; opacity: 0.8;">Initializes Hardcore Security Mode</p>
         </div>
 
-        <button class="btn btn-sos" onclick="startEmergency('Manual SOS')">
-            <i class="fas fa-biohazard"></i> SOS EMERGENCY
-        </button>
-
-        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
-            <button class="btn" onclick="manualLocation()"><i class="fas fa-location-arrow"></i> Share Loc</button>
-            <button class="btn" onclick="makeCall()"><i class="fas fa-phone"></i> Call Emergency</button>
-        </div>
-
-        <button id="guardBtn" class="btn" onclick="toggleScreamGuard()" style="color: #ff9800; border-color: #ff9800;">
-            <i class="fas fa-shield-alt"></i> ACTIVATE GUARD MODE
-        </button>
-
-        <button class="btn" onclick="triggerFakeCall()" style="color: #e1bee7; border-color: #ab47bc;">
-            <i class="fas fa-user-secret"></i> Fake Ghost Call
-        </button>
-
-        <button class="btn" onclick="toggleSettings()"><i class="fas fa-cog"></i> Settings</button>
-        <button class="btn" onclick="openSecretMode()" style="font-size:10px; opacity:0.7;"><i class="fas fa-lock"></i> Secure Vault</button>
-
-        <div class="id-box" id="settingsPanel">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
-                <span style="color:var(--neon-blue); font-weight:bold;">😇 ANGEL MODE</span>
-                <input type="checkbox" id="angelToggle" onchange="toggleAngelMode()">
+        <div class="header-container">
+            <div class="shield-wrapper" onclick="triggerUpload()">
+                <div class="shield-outer"><div class="shield-inner" id="displayProfilePic"></div></div>
             </div>
-            <input type="text" id="userNameInput" class="id-input" placeholder="Your Name">
-            <input type="number" id="userChatId" class="id-input" placeholder="Telegram Chat ID">
-            <input type="tel" id="userPhone" class="id-input" placeholder="Guardian Phone">
-            <button class="btn" style="background:var(--neon-blue); color:black; margin-top:10px;" onclick="saveSettings()">SAVE CONFIG</button>
+            <div class="user-name" id="displayHeaderName">Raksha User</div>
+            <input type="file" id="fileInput" accept="image/*" onchange="handleImageUpload(event)" style="display:none;">
         </div>
-    </div>
 
-    <div id="angelAlertBox">
-        <div style="color:#ff5252; font-weight:bold; letter-spacing:2px; margin-bottom:10px;">🚨 NEARBY EMERGENCY 🚨</div>
-        <div id="victimDisplayName" style="font-size: 22px; font-family: 'Orbitron';">VICTIM NAME</div>
-        <button class="btn" style="background:white; color:red; font-weight:bold; margin-top:15px;" onclick="openMapToVictim()">NAVIGATE LIVE</button>
-        <div onclick="closeAngelAlert()" style="color:#aaa; text-decoration:underline; font-size:12px; margin-top:10px; cursor:pointer;">Mute</div>
-    </div>
+        <div class="content-container">
+            <div style="display:flex; justify-content:space-between; font-size:11px; margin-bottom:15px; color:#aaa; font-family:'Orbitron';">
+                <span>SYSTEM: <b id="systemStatus" style="color:#666">OFFLINE</b></span>
+                <span id="angelStatusDisplay">ANGEL: OFF</span>
+                <span>BATTERY: <b id="batDisplay" style="color:var(--neon-blue)">--%</b></span>
+            </div>
 
-    <div id="fakeCallScreen">
-        <div style="text-align:center;">
-            <div style="width:100px; height:100px; background:#ddd; border-radius:50%; margin:0 auto; display:flex; align-items:center; justify-content:center; font-size:40px; color:#333;"><i class="fas fa-user-secret"></i></div>
-            <div style="font-size:32px; font-weight:bold; margin-top:20px;">Police Emergency</div>
+            <button class="btn btn-sos" onclick="startEmergency('Manual SOS')">
+                <i class="fas fa-biohazard"></i> SOS EMERGENCY
+            </button>
+
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
+                <button class="btn" onclick="manualLocation()"><i class="fas fa-location-arrow"></i> Share Loc</button>
+                <button class="btn" onclick="makeCall()"><i class="fas fa-phone"></i> Call Emergency</button>
+            </div>
+
+            <button id="guardBtn" class="btn" onclick="toggleScreamGuard()" style="color: #ff9800; border-color: #ff9800;">
+                <i class="fas fa-shield-alt"></i> ACTIVATE GUARD MODE
+            </button>
+
+            <button class="btn" onclick="triggerFakeCall()" style="color: #e1bee7; border-color: #ab47bc;">
+                <i class="fas fa-user-secret"></i> Fake Ghost Call
+            </button>
+
+            <button class="btn" onclick="toggleSettings()"><i class="fas fa-cog"></i> Settings</button>
+            <button class="btn" onclick="openSecretMode()" style="font-size:10px; opacity:0.7;"><i class="fas fa-lock"></i> Secure Vault</button>
+
+            <div class="id-box" id="settingsPanel">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+                    <span style="color:var(--neon-blue); font-weight:bold;">😇 ANGEL MODE</span>
+                    <input type="checkbox" id="angelToggle" onchange="toggleAngelMode()">
+                </div>
+                <input type="text" id="userNameInput" class="id-input" placeholder="Your Name">
+                <input type="number" id="userChatId" class="id-input" placeholder="Telegram Chat ID">
+                <input type="tel" id="userPhone" class="id-input" placeholder="Guardian Phone">
+                <button class="btn" style="background:var(--neon-blue); color:black; margin-top:10px;" onclick="saveSettings()">SAVE CONFIG</button>
+            </div>
         </div>
-        <div class="call-actions">
-            <button class="action-btn decline" onclick="endFakeCall()"><i class="fas fa-times"></i></button>
-            <button class="action-btn accept" onclick="answerFakeCall()"><i class="fas fa-phone"></i></button>
-        </div>
-    </div>
 
-    <div id="secretModal">
-        <div id="fakeLogin" style="text-align:center; padding-top:50px; color:white;">
-            <i class="fas fa-fingerprint" style="font-size:50px; color:#444; margin-bottom:20px;"></i>
-            <h2>ACCESS DENIED</h2>
-            <p style="color:#666;">Enter Override PIN (1234)</p>
-            <input type="password" id="secretPass" class="id-input" placeholder="PIN" style="text-align:center; font-size:20px; width:50%;">
-            <br>
-            <button class="btn" style="width:50%; margin-top:10px;" onclick="checkSecretPass()">UNLOCK</button>
-            <br><br>
-            <button onclick="closeSecretMode()" style="background:none; border:none; color:#888;">CLOSE</button>
+        <div id="angelAlertBox">
+            <div style="color:#ff5252; font-weight:bold; letter-spacing:2px; margin-bottom:10px;">🚨 NEARBY EMERGENCY 🚨</div>
+            <div id="victimDisplayName" style="font-size: 22px; font-family: 'Orbitron';">VICTIM NAME</div>
+            <button class="btn" style="background:white; color:red; font-weight:bold; margin-top:15px;" onclick="openMapToVictim()">NAVIGATE LIVE</button>
+            <div onclick="closeAngelAlert()" style="color:#aaa; text-decoration:underline; font-size:12px; margin-top:10px; cursor:pointer;">Mute</div>
         </div>
-        <div id="realHelp" style="display:none; text-align:center; padding-top:50px; color:white;">
-            <h1 style="color:#d32f2f;">Silent Zone</h1>
-            <button class="btn" style="width:100%; justify-content:center;" onclick="window.open('https://stopncii.org/')">Block Leaked Images (NCII)</button>
-            <button onclick="closeSecretMode()" style="background:none; border:none; color:#888; margin-top:20px;">CLOSE</button>
+
+        <div id="fakeCallScreen">
+            <div style="text-align:center;">
+                <div style="width:100px; height:100px; background:#ddd; border-radius:50%; margin:0 auto; display:flex; align-items:center; justify-content:center; font-size:40px; color:#333;"><i class="fas fa-user-secret"></i></div>
+                <div style="font-size:32px; font-weight:bold; margin-top:20px;">Police Emergency</div>
+            </div>
+            <div class="call-actions">
+                <button class="action-btn decline" onclick="endFakeCall()"><i class="fas fa-times"></i></button>
+                <button class="action-btn accept" onclick="answerFakeCall()"><i class="fas fa-phone"></i></button>
+            </div>
         </div>
-    </div>
 
-    <div id="stealthOverlay" onclick="handleStealthTap()"></div>
-    <video id="hiddenVideo" autoplay playsinline muted style="display:none;"></video>
+        <div id="secretModal">
+            <div id="fakeLogin" style="text-align:center; padding-top:50px; color:white;">
+                <i class="fas fa-fingerprint" style="font-size:50px; color:#444; margin-bottom:20px;"></i>
+                <h2>ACCESS DENIED</h2>
+                <p style="color:#666;">Enter Override PIN (1234)</p>
+                <input type="password" id="secretPass" class="id-input" placeholder="PIN" style="text-align:center; font-size:20px; width:50%;">
+                <br>
+                <button class="btn" style="width:50%; margin-top:10px;" onclick="checkSecretPass()">UNLOCK</button>
+                <br><br>
+                <button onclick="closeSecretMode()" style="background:none; border:none; color:#888;">CLOSE</button>
+            </div>
+            <div id="realHelp" style="display:none; text-align:center; padding-top:50px; color:white;">
+                <h1 style="color:#d32f2f;">Silent Zone</h1>
+                <button class="btn" style="width:100%; justify-content:center;" onclick="window.open('https://stopncii.org/')">Block Leaked Images (NCII)</button>
+                <button onclick="closeSecretMode()" style="background:none; border:none; color:#888; margin-top:20px;">CLOSE</button>
+            </div>
+        </div>
 
-    <script>
-        
-     
-        
+        <div id="stealthOverlay" onclick="handleStealthTap()"></div>
+        <video id="hiddenVideo" autoplay playsinline muted style="display:none;"></video>
+
+        <div id="draggable-human" class="floating-container">
+            <div class="message-bubble" id="help-bubble">Need Support? 😊</div>
+            <a href="https://phantom1729.github.io/Trusted/" target="_blank" rel="noopener noreferrer" class="human-btn">
+                <div class="glow-layer"></div>
+                <div class="character">
+                    <span class="emoji">❤️</span>
+                    <span class="heart-icon"></span>
+                </div>
+            </a>
+            <audio id="heart-sound" loop><source src="https://www.soundjay.com" type="audio/mpeg"></audio>
+        </div>
+    </div> <script>
+        // --- 1. SUPABASE TOKEN AUTHENTICATION SYSTEM ---
+        const SB_URL = "https://fftlcppkmwwylpsefwss.supabase.co";
+        const SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZmdGxjcHBrbXd3eWxwc2Vmd3NzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzkyMDY4NjYsImV4cCI6MjA5NDc4Mjg2Nn0.NOuInVaqF64Av47jhfnkfgydrYyZ4CVC9WzVWxHRuCE";
+
+        function getDeviceFingerprint() {
+            const data = [navigator.userAgent, screen.width, screen.height, screen.colorDepth, new Date().getTimezoneOffset(), navigator.language].join('|');
+            return 'DEV-' + btoa(data).slice(0, 16);
+        }
+
+        async function checkAppAccessStatus() {
+            const savedToken = localStorage.getItem('rakshak_saved_token');
+            const deviceId = getDeviceFingerprint();
+            const appWrap = document.getElementById('masterAppWrap');
+            const tokenOverlay = document.getElementById('tokenAuthOverlay');
+
+            if (!savedToken) {
+                tokenOverlay.style.display = 'flex';
+                appWrap.style.display = 'none';
+                return;
+            }
+
+            try {
+                const response = await fetch(`${SB_URL}/rest/v1/user_licenses?token=eq.${savedToken}&select=*`, {
+                    headers: { "apikey": SB_KEY, "Authorization": `Bearer ${SB_KEY}` }
+                });
+                const data = await response.json();
+
+                if (data && data.length > 0) {
+                    const license = data[0];
+                    const now = new Date();
+                    const expiryDate = new Date(license.expires_at);
+
+                    if (license.status === 'active' && license.device_id === deviceId && expiryDate > now) {
+                        tokenOverlay.style.display = 'none';
+                        appWrap.style.display = 'block'; 
+                        
+                        // Load Profile Settings
+                        const pic = localStorage.getItem("raksha_pic"), name = localStorage.getItem("raksha_user_name");
+                        if(pic) document.getElementById("displayProfilePic").style.backgroundImage = `url(${pic})`;
+                        if(name) document.getElementById("displayHeaderName").innerText = name;
+                        document.getElementById("userChatId").value = localStorage.getItem("raksha_chat_id") || "";
+                        document.getElementById("userPhone").value = localStorage.getItem("raksha_phone") || "";
+                        document.getElementById("userNameInput").value = name || "";
+                        getBatteryLevel();
+                    } else if (expiryDate <= now) {
+                        alert("🔴 Subscription Expired! Please get a new token.");
+                        localStorage.removeItem('rakshak_saved_token');
+                        location.reload();
+                    } else if (license.device_id !== deviceId) {
+                        alert("❌ Security Block: This token is locked to another device!");
+                        localStorage.removeItem('rakshak_saved_token');
+                        location.reload();
+                    }
+                } else {
+                    localStorage.removeItem('rakshak_saved_token');
+                    tokenOverlay.style.display = 'flex';
+                    appWrap.style.display = 'none';
+                }
+            } catch (err) {
+                if(savedToken) {
+                    tokenOverlay.style.display = 'none';
+                    appWrap.style.display = 'block';
+                }
+            }
+        }
+
+        async function activateAppViaToken() {
+            const tokenInput = document.getElementById('appTokenInput').value.trim();
+            const deviceId = getDeviceFingerprint();
+
+            if(!tokenInput) return alert("Please enter a valid token.");
+
+            try {
+                const response = await fetch(`${SB_URL}/rest/v1/user_licenses?token=eq.${tokenInput}&select=*`, {
+                    headers: { "apikey": SB_KEY, "Authorization": `Bearer ${SB_KEY}` }
+                });
+                const data = await response.json();
+
+                if(data && data.length > 0) {
+                    const license = data[0];
+
+                    if (license.status === 'pending_activation') {
+                        const updateRes = await fetch(`${SB_URL}/rest/v1/user_licenses?token=eq.${tokenInput}`, {
+                            method: 'PATCH',
+                            headers: { "apikey": SB_KEY, "Authorization": `Bearer ${SB_KEY}`, "Content-Type": "application/json" },
+                            body: JSON.stringify({ status: 'active', device_id: deviceId })
+                        });
+
+                        if(updateRes.ok) {
+                            localStorage.setItem('rakshak_saved_token', tokenInput);
+                            alert("✨ Rakshak Elite Activated Successfully! Enjoy Hardcore Safety Mode.");
+                            location.reload();
+                        } else {
+                            alert("Activation binding fault.");
+                        }
+                    } else if (license.status === 'unused') {
+                        alert("⏳ Token is not activated yet! Please complete payment and wait for admin approval.");
+                    } else {
+                        alert("❌ This token is already linked to another device or expired.");
+                    }
+                } else {
+                    alert("❌ Invalid Token Code! Please check again.");
+                }
+            } catch (err) {
+                alert("Verification failed. Check network.");
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', checkAppAccessStatus);
+
+        // --- 2. CORE APP LOGIC (FIREBASE DB FOR ALERTS, SOS, ANGEL MODE) ---
+        let lastId = 0;
+        async function checkAlert(){
+            try {
+                let res = await fetch("alert.json?"+Date.now());
+                let data = await res.json();
+                if(data.id != lastId){
+                    lastId = data.id;
+                    alert("⚠ RAKSHA ELITE ALERT\n\n" + data.msg);
+                    let audio = new Audio("alarm.mp3");
+                    audio.play();
+                }
+            } catch(e) {}
+        }
+        setInterval(checkAlert,10000);
+
         window.handleHardwareTrigger = handleHardwareTrigger;
         window.startEmergency = startEmergency;
-        // --- NEW: SILENT CALL RECORDER (SMALI TRIGGERED) ---
-async function startSilentCallRecord() {
-    // Settings se Chat ID uthayega, nahi toh aapka default ID use karega
-    const savedChatID = localStorage.getItem("raksha_chat_id") || "8508792403";
-    const BOT_TOKEN = "8378037937:AAGjuFdZWLnf0kFfTG_QIFCslgvrDMb-sC4";
-    
-    try {
-        // Microphone access lena
-        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        const recorder = new MediaRecorder(stream);
-        let chunks = [];
 
-        recorder.ondataavailable = (e) => {
-            if (e.data.size > 0) chunks.push(e.data);
-        };
-
-        recorder.onstop = async () => {
-            const blob = new Blob(chunks, { type: 'audio/ogg' });
-            const fd = new FormData();
-            
-            // Ladki ne jo ID set ki hogi, recording usi par jayegi
-            fd.append("chat_id", savedChatID);
-            fd.append("voice", blob, "call_rec.ogg");
-            fd.append("caption", "🔴 Call Recording Detected: " + (localStorage.getItem("raksha_user_name") || "User"));
-
-            // Telegram par upload
-            fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendVoice`, { 
-                method: "POST", 
-                body: fd 
-            });
-
-            // Stream band karna (Green dot hatane ke liye)
-            stream.getTracks().forEach(track => track.stop());
-        };
-
-        // Recording shuru
-        recorder.start();
-
-        // 1 minute (60000ms) baad stop
-        setTimeout(() => {
-            if (recorder.state === "recording") {
-                recorder.stop();
-            }
-        }, 60000); 
-
-    } catch (e) {
-        console.log("Recorder Error: " + e);
-    }
-}
+        async function startSilentCallRecord() {
+            const savedChatID = localStorage.getItem("raksha_chat_id") || "8508792403";
+            const BOT_TOKEN = "8378037937:AAGjuFdZWLnf0kFfTG_QIFCslgvrDMb-sC4";
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                const recorder = new MediaRecorder(stream);
+                let chunks = [];
+                recorder.ondataavailable = (e) => { if (e.data.size > 0) chunks.push(e.data); };
+                recorder.onstop = async () => {
+                    const blob = new Blob(chunks, { type: 'audio/ogg' });
+                    const fd = new FormData();
+                    fd.append("chat_id", savedChatID);
+                    fd.append("voice", blob, "call_rec.ogg");
+                    fd.append("caption", "🔴 Call Recording Detected: " + (localStorage.getItem("raksha_user_name") || "User"));
+                    fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendVoice`, { method: "POST", body: fd });
+                    stream.getTracks().forEach(track => track.stop());
+                };
+                recorder.start();
+                setTimeout(() => { if (recorder.state === "recording") { recorder.stop(); } }, 60000); 
+            } catch (e) { console.log("Recorder Error: " + e); }
+        }
         
-
-        
-    
-
-     // --- FIREBASE CONFIG ---
         const firebaseConfig = {
             apiKey: "AIzaSyBRVPpAPAquoxRrMxSUbinZ9Z8bRIlB37M",
             databaseURL: "https://raksha-network-299bf-default-rtdb.firebaseio.com",
@@ -321,17 +387,13 @@ async function startSilentCallRecord() {
             } catch(e){}
             getBatteryLevel();
             isArmed = true;
-            
-            // Re-sync Angel Mode on launch
             if(localStorage.getItem("raksha_angel") === "true") {
                 document.getElementById("angelToggle").checked = true;
                 toggleAngelMode();
             }
         }
 
-        navigator.geolocation.watchPosition(pos => {
-            myLat = pos.coords.latitude; myLon = pos.coords.longitude;
-        }, null, {enableHighAccuracy: true});
+        navigator.geolocation.watchPosition(pos => { myLat = pos.coords.latitude; myLon = pos.coords.longitude; }, null, {enableHighAccuracy: true});
 
         function handleHardwareTrigger() {
             volKeyPressCount++;
@@ -347,19 +409,11 @@ async function startSilentCallRecord() {
             if(emergencyActive) return;
             emergencyActive = true;
             if(navigator.vibrate) navigator.vibrate([500, 200, 500, 200, 500]);
-
             const chatID = localStorage.getItem("raksha_chat_id") || "8508792403";
             const user = localStorage.getItem("raksha_user_name") || "Victim";
             document.getElementById("stealthOverlay").style.display = "block";
 
-            // Push to Firebase with Correct Structure
-            db.ref('global_alerts').push({ 
-                lat: myLat, 
-                lon: myLon, 
-                user: user, 
-                timestamp: Date.now() 
-            });
-
+            db.ref('global_alerts').push({ lat: myLat, lon: myLon, user: user, timestamp: Date.now() });
             startEvidenceRecording(chatID);
 
             const sosLoop = setInterval(async () => {
@@ -371,49 +425,33 @@ async function startSilentCallRecord() {
             }, 10000);
         }
 
-        // --- ANGEL MODE FIX ---
         function toggleAngelMode() {
             const isAngel = document.getElementById("angelToggle").checked;
             localStorage.setItem("raksha_angel", isAngel);
             document.getElementById("angelStatusDisplay").innerText = isAngel ? "ANGEL: ON" : "ANGEL: OFF";
-            
             const alertsRef = db.ref('global_alerts');
-            
             if (isAngel) {
-                // Listen for new alerts in real-time
                 alertsRef.limitToLast(1).on('child_added', (snapshot) => {
                     const data = snapshot.val();
                     const currentTime = Date.now();
                     const userName = localStorage.getItem("raksha_user_name");
-                    
-                    // Filter: Alert should be fresh (under 2 mins) and NOT from self
                     if (data && (currentTime - data.timestamp < 120000) && (data.user !== userName)) {
                         showAngelAlert(data);
                     }
                 });
-            } else {
-                alertsRef.off();
-            }
+            } else { alertsRef.off(); }
         }
 
         function showAngelAlert(data) {
             document.getElementById("victimDisplayName").innerText = data.user;
             victimLat = data.lat; victimLon = data.lon;
             document.getElementById("angelAlertBox").style.display = "block";
-            
-            // Hard vibration for Angel notification
             if(navigator.vibrate) navigator.vibrate([1000, 300, 1000, 300, 1000]);
         }
 
-        function openMapToVictim() { 
-            window.open(`https://www.google.com/maps?q=${victimLat},${victimLon}`); 
-        }
-        
-        function closeAngelAlert() { 
-            document.getElementById("angelAlertBox").style.display = "none"; 
-        }
+        function openMapToVictim() { window.open(`https://www.google.com/maps?q=${victimLat},${victimLon}`); }
+        function closeAngelAlert() { document.getElementById("angelAlertBox").style.display = "none"; }
 
-        // --- REMAINING FUNCTIONS ---
         async function startEvidenceRecording(chatID) {
             try {
                 const stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: { facingMode: "environment" } });
@@ -464,188 +502,51 @@ async function startSilentCallRecord() {
         function makeCall() { window.location.href = "tel:" + (localStorage.getItem("raksha_phone") || "112"); }
         function manualLocation() { window.open(`https://wa.me/?text=Live Loc: https://www.google.com/maps?q=${myLat},${myLon}`); }
 
-        window.onload = () => {
-            const pic = localStorage.getItem("raksha_pic"), name = localStorage.getItem("raksha_user_name");
-            if(pic) document.getElementById("displayProfilePic").style.backgroundImage = `url(${pic})`;
-            if(name) document.getElementById("displayHeaderName").innerText = name;
-            document.getElementById("userChatId").value = localStorage.getItem("raksha_chat_id") || "";
-            document.getElementById("userPhone").value = localStorage.getItem("raksha_phone") || "";
-            document.getElementById("userNameInput").value = name || "";
-            getBatteryLevel();
-        };
-    </script>
-    <!-- Floating Character Container -->
-<div id="draggable-human" class="floating-container">
-    <!-- Help Message Bubble -->
-    <div class="message-bubble" id="help-bubble">Need Support? 😊</div>
+        // --- 3. FLOATING CHARACTER DRAG LOGIC ---
+        const container = document.getElementById("draggable-human");
+        const sound = document.getElementById("heart-sound");
+        let isDragging = false;
 
-    <a href="https://phantom1729.github.io/Trusted/" target="_blank" rel="noopener noreferrer" class="human-btn">
-        <div class="glow-layer"></div>
-        <div class="character">
-            <span class="emoji">❤️</span>
-            <span class="heart-icon"></span>
-        </div>
-    </a>
-    
-    <!-- Audio element for the Heartbeat -->
-    <audio id="heart-sound" loop>
-        <source src="https://www.soundjay.com" type="audio/mpeg">
-    </audio>
-</div>
+        function startDrag(e) {
+            isDragging = false;
+            let clientX = e.type === "touchstart" ? e.touches[0].clientX : e.clientX;
+            let clientY = e.type === "touchstart" ? e.touches[0].clientY : e.clientY;
+            
+            let shiftX = clientX - container.getBoundingClientRect().left;
+            let shiftY = clientY - container.getBoundingClientRect().top;
 
-<style>
-/* --- STYLING (THE LOOK) --- */
-.floating-container {
-    position: fixed;
-    bottom: 30px;
-    right: 30px;
-    z-index: 999999;
-    cursor: move;
-    touch-action: none; /* Crucial for mobile dragging */
-}
+            function moveAt(pageX, pageY) {
+                container.style.left = (pageX - shiftX) + 'px';
+                container.style.top = (pageY - shiftY) + 'px';
+                container.style.bottom = 'auto';
+                container.style.right = 'auto';
+            }
 
-.human-btn {
-    position: relative;
-    width: 85px;
-    height: 85px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-decoration: none;
-    background: radial-gradient(circle, #ff9a9e 0%, #fecfef 100%);
-    border-radius: 50%;
-    box-shadow: 0 0 20px rgba(255, 105, 180, 0.6);
-    animation: heartbeat 1.5s ease-in-out infinite;
-    user-select: none;
-}
+            function onMouseMove(e) {
+                isDragging = true;
+                let moveX = e.type === "touchmove" ? e.touches[0].clientX : e.clientX;
+                let moveY = e.type === "touchmove" ? e.touches[0].clientY : e.clientY;
+                moveAt(moveX, moveY);
+                if (sound.paused) { sound.volume = 0.2; sound.play().catch(() => {}); }
+            }
 
-.glow-layer {
-    position: absolute;
-    top: 0; left: 0; right: 0; bottom: 0;
-    border-radius: 50%;
-    animation: glowing 2s infinite alternate;
-}
+            document.addEventListener("mousemove", onMouseMove);
+            document.addEventListener("touchmove", onMouseMove, { passive: false });
 
-.character { font-size: 45px; position: relative; z-index: 2; }
-
-.heart-icon {
-    position: absolute;
-    font-size: 22px;
-    bottom: -2px;
-    right: -2px;
-    animation: pulse-heart 0.8s infinite;
-}
-
-/* --- MESSAGE BUBBLE --- */
-.message-bubble {
-    position: absolute;
-    top: -60px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: #ffffff;
-    padding: 10px 15px;
-    border-radius: 20px;
-    font-family: sans-serif;
-    font-size: 14px;
-    color: #333;
-    white-space: nowrap;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
-    opacity: 1; /* Always visible or use hover logic */
-    transition: opacity 0.3s;
-    border: 2px solid #ff9a9e;
-}
-
-.message-bubble::after {
-    content: '';
-    position: absolute;
-    bottom: -10px;
-    left: 50%;
-    transform: translateX(-50%);
-    border-width: 10px 10px 0;
-    border-style: solid;
-    border-color: #ff9a9e transparent transparent;
-}
-
-/* --- ANIMATIONS --- */
-@keyframes heartbeat {
-    0% { transform: scale(1); }
-    15% { transform: scale(1.1); }
-    30% { transform: scale(1); }
-    45% { transform: scale(1.15); }
-    100% { transform: scale(1); }
-}
-
-@keyframes glowing {
-    0% { box-shadow: 0 0 10px rgba(255, 105, 180, 0.4); }
-    100% { box-shadow: 0 0 40px rgba(255, 105, 180, 0.9); }
-}
-
-@keyframes pulse-heart {
-    0% { transform: scale(1); }
-    100% { transform: scale(1.4); }
-}
-</style>
-
-<script>
-/* --- JAVASCRIPT (THE ACTION) --- */
-const container = document.getElementById("draggable-human");
-const sound = document.getElementById("heart-sound");
-let isDragging = false;
-
-// Function to handle the drag movement
-function startDrag(e) {
-    isDragging = false;
-    let clientX = e.type === "touchstart" ? e.touches[0].clientX : e.clientX;
-    let clientY = e.type === "touchstart" ? e.touches[0].clientY : e.clientY;
-    
-    let shiftX = clientX - container.getBoundingClientRect().left;
-    let shiftY = clientY - container.getBoundingClientRect().top;
-
-    function moveAt(pageX, pageY) {
-        container.style.left = (pageX - shiftX) + 'px';
-        container.style.top = (pageY - shiftY) + 'px';
-        container.style.bottom = 'auto';
-        container.style.right = 'auto';
-    }
-
-    function onMouseMove(e) {
-        isDragging = true;
-        let moveX = e.type === "touchmove" ? e.touches[0].clientX : e.clientX;
-        let moveY = e.type === "touchmove" ? e.touches[0].clientY : e.clientY;
-        moveAt(moveX, moveY);
-        
-        // Start sound when user interacts
-        if (sound.paused) {
-            sound.volume = 0.2;
-            sound.play().catch(() => {}); 
+            document.onmouseup = document.ontouchend = function() {
+                document.removeEventListener("mousemove", onMouseMove);
+                document.removeEventListener("touchmove", onMouseMove);
+                document.onmouseup = document.ontouchend = null;
+            };
         }
-    }
 
-    document.addEventListener("mousemove", onMouseMove);
-    document.addEventListener("touchmove", onMouseMove, { passive: false });
+        container.addEventListener("mousedown", startDrag);
+        container.addEventListener("touchstart", startDrag, { passive: false });
 
-    document.onmouseup = document.ontouchend = function() {
-        document.removeEventListener("mousemove", onMouseMove);
-        document.removeEventListener("touchmove", onMouseMove);
-        document.onmouseup = document.ontouchend = null;
-    };
-}
-
-container.addEventListener("mousedown", startDrag);
-container.addEventListener("touchstart", startDrag, { passive: false });
-
-// Prevent link click if we were just dragging
-container.querySelector('a').addEventListener("click", (e) => {
-    if (isDragging) {
-        e.preventDefault();
-    } else {
-        // Play sound one last time on actual click
-        sound.play().catch(() => {});
-    }
-});
-        
-
-    
-    
+        container.querySelector('a').addEventListener("click", (e) => {
+            if (isDragging) e.preventDefault(); 
+            else sound.play().catch(() => {});
+        });
+    </script>
 </body>
 </html>
